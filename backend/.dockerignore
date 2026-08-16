@@ -1,7 +1,0 @@
-node_modules
-npm-debug.log
-.env
-*.db
-*.db-wal
-*.db-shm
-grafana

@@ -1,17 +1,16 @@
 # UUID Logger
 
-A client-side Minecraft mod (Fabric, Forge, NeoForge, and legacy 1.8.9 Forge)
-that records the **UUIDs and usernames of players you encounter** and reports
-them to your own HTTP endpoint, which validates, de-duplicates, and stores them
-in PostgreSQL — with a Grafana dashboard on top.
+A client-side Minecraft mod — **Fabric, Forge, NeoForge, and legacy 1.8.9 Forge** —
+that records the **UUIDs and usernames of players you encounter** and reports them
+to an HTTP endpoint you configure.
 
 > Usernames and UUIDs are already public to everyone in a server's tab list.
 > This is a "player logger," not an exploit. Only premium (online-mode) accounts
-> are stored — cracked/offline UUIDs are filtered out.
+> are recorded — cracked/offline UUIDs are filtered out.
 
 ## What it captures
 
-Each scan the mod unions every channel the client can see, de-duplicated:
+Every scan it unions the channels the client can see, de-duplicated:
 
 | Source | What it catches | Loaders |
 |--------|-----------------|---------|
@@ -19,67 +18,53 @@ Each scan the mod unions every channel the client can see, de-duplicated:
 | **Nearby entities** | players hidden from the tab list but in range | all |
 | **Chat** | anyone who sends a signed chat message | Fabric* |
 
-<sub>*Chat capture needs signed messages (MC 1.19+). 1.8.9 chat carries no UUID.</sub>
+<sub>*Chat capture needs signed messages (MC 1.19+); 1.8.9 chat carries no UUID.</sub>
 
-Delivery is durable: observations queue to disk and retry until the server
+Delivery is durable: observations queue to disk and retry until the endpoint
 confirms them, and a persistent "already-sent" set means a UUID is never sent
-twice — even across restarts.
+twice — even across restarts. It's light on resources (bounded in-memory sets,
+one scan every couple of seconds, background HTTP).
 
-## Repo layout
+## Download
 
+Grab the jar for your loader from the [**Releases**](../../releases) page and drop
+it in your `mods/` folder (legacy 1.8.9 uses the Forge `mods` folder).
+
+## Configure
+
+Launch once; the mod writes `config/uuidlogger.properties`. Set your endpoint and
+key, then restart:
+
+```properties
+enabled=true
+endpoint=https://your.endpoint/api     # the API base; the mod POSTs to /players
+apiKey=YOUR_WRITE_KEY                   # sent as the X-Api-Key header
+scanIntervalSeconds=2
+captureTablist=true
+captureEntities=true
 ```
-backend/               Node.js ingest API + PostgreSQL + Grafana (docker-compose)
-mod-modern-fabric/     Fabric   — MC 1.20–1.21.x, Java 21
-mod-modern-forge/      Forge    — MC 1.20–1.21.x, Java 21
-mod-modern-neoforge/   NeoForge — MC 1.20–1.21.x, Java 21
-mod-legacy-forge/      Forge    — MC 1.8–1.8.9,   Java 8
-```
 
-All loaders share the same core (`monster.fbi.uuidlogger.core`); only the
-per-loader entrypoint differs.
+The mod sends `POST {endpoint}/players` with a JSON body of `{ sender, players[] }`,
+header `X-Api-Key: <apiKey>` and a `MCUUIDLogger/...` User-Agent. Point it at any
+server that accepts that shape.
 
-## Quick start — backend
+## Building from source
+
+Each folder is a standalone Gradle project with its wrapper included:
+
+| Folder | JDK | Toolchain | MC |
+|--------|-----|-----------|----|
+| `mod-modern-fabric`   | 21 | Gradle 9.7 + Loom 1.17 | 1.21.11 (works 1.20–1.21.x) |
+| `mod-modern-forge`    | 21 | Gradle 8.10 + ForgeGradle 6 | 1.21.1 |
+| `mod-modern-neoforge` | 21 | Gradle 8.10 + ModDevGradle | 1.21.1 |
+| `mod-legacy-forge`    | 8  | Gradle 2.14.1 + ForgeGradle 2.1.6 | 1.8.9 |
 
 ```bash
-cd backend
-cp .env.example .env          # set API_KEY, ADMIN_KEY, POSTGRES_PASSWORD, GF_ADMIN_PASSWORD, domains
-docker compose up -d          # Postgres + API + Grafana + auto-HTTPS (Caddy)
+cd mod-modern-fabric && ./gradlew build   # -> build/libs/*.jar
 ```
 
-- Mod posts to `https://<your-domain>/api/players` with the **write** `API_KEY`.
-- Reads/exports (`/api/count`, `/api/export/*`) need the separate **ADMIN_KEY**,
-  which is never shipped in the mod — so a leaked mod key can't read your data.
-- Grafana at `https://<grafana-domain>` shows UUIDs/min·hour·day, 15m/1h/6h/24h/7d
-  totals, total DB size, and who's sending.
-
-## Quick start — mod
-
-1. Build a loader (below) or grab a release jar, drop it in `mods/`.
-2. Launch once; it writes `config/uuidlogger.properties`.
-3. Set your endpoint + write key:
-   ```properties
-   enabled=true
-   endpoint=https://your.domain/api
-   apiKey=YOUR_WRITE_KEY
-   ```
-4. Restart and join a server.
-
-## Building the mods
-
-Each folder is a standalone Gradle project (wrapper included):
-
-| Folder | JDK | Toolchain |
-|--------|-----|-----------|
-| `mod-modern-fabric`   | 21 | Gradle 9.7 + Loom 1.17 (targets 1.21.11) |
-| `mod-modern-forge`    | 21 | Gradle 8.10 + ForgeGradle 6 |
-| `mod-modern-neoforge` | 21 | Gradle 8.10 + ModDevGradle |
-| `mod-legacy-forge`    | 8  | Gradle 2.14.1 + ForgeGradle 2.1.6 |
-
-```bash
-cd mod-modern-fabric && ./gradlew build   # jar in build/libs/
-```
-
-Version pins live in each folder's `gradle.properties`.
+Version pins live in each folder's `gradle.properties`. CI (`.github/workflows`)
+builds all four and attaches the jars to a release on every `v*` tag.
 
 ## License
 
