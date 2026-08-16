@@ -1,0 +1,25 @@
+# Secrets
+**/.env
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+
+# Node
+**/node_modules/
+
+# Gradle / build
+**/.gradle/
+**/build/
+**/run/
+**/bin/
+
+# Mod runtime files
+**/uuidlogger-queue.tsv
+**/uuidlogger-sent.tsv
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

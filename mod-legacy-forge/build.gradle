@@ -1,0 +1,46 @@
+buildscript {
+    repositories {
+        maven { url = "https://maven.minecraftforge.net" }
+        mavenCentral()
+    }
+    dependencies {
+        // ForgeGradle 2.1.6 is the line that supports 1.8.9 (2.3+ dropped <1.12).
+        // It requires Gradle 2.14.1 (see gradle/wrapper) and a Java 8 JDK.
+        classpath 'net.minecraftforge.gradle:ForgeGradle:2.1.6'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle.forge'
+
+version = "1.0.0"
+group = "monster.fbi.uuidlogger"
+archivesBaseName = "uuidlogger-legacy-forge"
+
+sourceCompatibility = targetCompatibility = '1.8'
+compileJava {
+    sourceCompatibility = '1.8'
+    targetCompatibility = '1.8'
+}
+
+minecraft {
+    version = "1.8.9-11.15.1.2318-1.8.9"
+    runDir = "run"
+    mappings = "stable_22"
+}
+
+dependencies {
+    // Vanilla + Forge only; no external libs (uses java.net.HttpURLConnection).
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "mcversion", project.minecraft.version
+
+    from(sourceSets.main.resources.srcDirs) {
+        include 'mcmod.info'
+        expand 'version': project.version, 'mcversion': project.minecraft.version
+    }
+    from(sourceSets.main.resources.srcDirs) {
+        exclude 'mcmod.info'
+    }
+}

@@ -1,0 +1,46 @@
+plugins {
+    id 'net.neoforged.moddev' version '1.0.21'
+    id 'java'
+}
+
+version = "${mod_version}"
+group = "${maven_group}"
+
+base {
+    archivesName = "${archives_base_name}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+repositories {
+    mavenCentral()
+}
+
+neoForge {
+    version = project.neoforge_version
+
+    runs {
+        client {
+            client()
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [ mod_id: mod_id, mod_version: mod_version, minecraft_version: minecraft_version, neoforge_version: neoforge_version ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into "${layout.buildDirectory.get()}/generated/sources/modMetadata"
+}
+
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata

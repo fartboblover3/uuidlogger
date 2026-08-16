@@ -1,0 +1,26 @@
+# Both sites auto-HTTPS. Domains come from the environment (.env).
+
+# Public site: static "coming soon" page at /, API under /api/* + /health.
+{$LOGGER_DOMAIN} {
+    log {
+        output stdout
+        format console
+    }
+    encode gzip
+
+    @api path /api/* /health
+    handle @api {
+        reverse_proxy app:8080
+    }
+
+    handle {
+        root * /srv/site
+        file_server
+    }
+}
+
+# Grafana — internal container, reachable only here over HTTPS.
+{$GRAFANA_DOMAIN} {
+    encode gzip
+    reverse_proxy grafana:3000
+}

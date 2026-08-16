@@ -1,0 +1,15 @@
+[
+  {
+    "modid": "uuidlogger",
+    "name": "UUID Logger",
+    "description": "Logs the UUIDs and names of players seen on the servers you join and reports them to your configured endpoint.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "",
+    "authorList": ["you"],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
