@@ -37,6 +37,21 @@ jobs:
             mod-modern-fabric/build/libs/*.jar
             !mod-modern-fabric/build/libs/*-sources.jar
           if-no-files-found: error
+      # Auto-publish to Modrinth (only runs once MODRINTH_ID variable is set).
+      - name: Publish Fabric ${{ matrix.mc }} to Modrinth
+        if: startsWith(github.ref, 'refs/tags/') && vars.MODRINTH_ID != ''
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ vars.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: |
+            mod-modern-fabric/build/libs/*.jar
+            !mod-modern-fabric/build/libs/*-sources.jar
+          name: "UUID Logger ${{ github.ref_name }} — Fabric ${{ matrix.mc }}"
+          version: "${{ github.ref_name }}+fabric.${{ matrix.mc }}"
+          version-type: release
+          loaders: fabric
+          game-versions: ${{ matrix.mc }}
 
   # Forge / NeoForge (JDK 21) and legacy 1.8.9 (JDK 8).
   other-loaders:
@@ -73,6 +88,63 @@ jobs:
           name: other-loaders
           path: others/*.jar
           if-no-files-found: error
+      # Modrinth publishes, one per loader/version (dormant until MODRINTH_ID is set).
+      - name: Publish Forge 1.21.1 to Modrinth
+        if: startsWith(github.ref, 'refs/tags/') && vars.MODRINTH_ID != ''
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ vars.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: |
+            mod-modern-forge/build/libs/*.jar
+            !mod-modern-forge/build/libs/*-sources.jar
+          name: "UUID Logger ${{ github.ref_name }} — Forge 1.21.1"
+          version: "${{ github.ref_name }}+forge.1.21.1"
+          version-type: release
+          loaders: forge
+          game-versions: "1.21.1"
+      - name: Publish NeoForge 1.21.1 to Modrinth
+        if: startsWith(github.ref, 'refs/tags/') && vars.MODRINTH_ID != ''
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ vars.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: |
+            mod-modern-neoforge/build/libs/*.jar
+            !mod-modern-neoforge/build/libs/*-sources.jar
+          name: "UUID Logger ${{ github.ref_name }} — NeoForge 1.21.1"
+          version: "${{ github.ref_name }}+neoforge.1.21.1"
+          version-type: release
+          loaders: neoforge
+          game-versions: "1.21.1"
+      - name: Publish Forge 1.12.2 to Modrinth
+        if: startsWith(github.ref, 'refs/tags/') && vars.MODRINTH_ID != ''
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ vars.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: |
+            mod-forge-1.12.2/build/libs/*.jar
+            !mod-forge-1.12.2/build/libs/*-sources.jar
+          name: "UUID Logger ${{ github.ref_name }} — Forge 1.12.2"
+          version: "${{ github.ref_name }}+forge.1.12.2"
+          version-type: release
+          loaders: forge
+          game-versions: "1.12.2"
+      - name: Publish Forge 1.8.9 to Modrinth
+        if: startsWith(github.ref, 'refs/tags/') && vars.MODRINTH_ID != ''
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ vars.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: |
+            mod-legacy-forge/build/libs/*.jar
+            !mod-legacy-forge/build/libs/*-sources.jar
+          name: "UUID Logger ${{ github.ref_name }} — Forge 1.8.9"
+          version: "${{ github.ref_name }}+forge.1.8.9"
+          version-type: release
+          loaders: forge
+          game-versions: "1.8.9"
 
   # Aggregate everything and publish a release (tags only).
   release:
