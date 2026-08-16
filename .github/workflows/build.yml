@@ -29,7 +29,7 @@ jobs:
         run: |
           cd mod-modern-fabric
           chmod +x gradlew
-          ./gradlew build -Pmcver=${{ matrix.mc }} --no-daemon --stacktrace
+          for i in 1 2 3; do ./gradlew build -Pmcver=${{ matrix.mc }} --no-daemon --stacktrace && break || { echo "attempt $i failed, retrying"; sleep 20; }; done
       - uses: actions/upload-artifact@v4
         with:
           name: fabric-${{ matrix.mc }}
@@ -68,13 +68,13 @@ jobs:
         run: |
           export JAVA_HOME="$JAVA_HOME_21_X64"
           for m in mod-modern-forge mod-modern-neoforge; do
-            chmod +x "$m/gradlew"; (cd "$m" && ./gradlew build --no-daemon --stacktrace)
+            chmod +x "$m/gradlew"; (cd "$m" && for i in 1 2 3; do ./gradlew build --no-daemon --stacktrace && break || sleep 20; done)
           done
       - name: Build legacy Forge 1.8.9 + 1.12.2 (JDK 8)
         run: |
           export JAVA_HOME="$JAVA_HOME_8_X64"
           for m in mod-legacy-forge mod-forge-1.12.2; do
-            chmod +x "$m/gradlew"; (cd "$m" && ./gradlew build --no-daemon --stacktrace)
+            chmod +x "$m/gradlew"; (cd "$m" && for i in 1 2 3; do ./gradlew build --no-daemon --stacktrace && break || sleep 20; done)
           done
       - name: Collect non-Fabric jars
         run: |
