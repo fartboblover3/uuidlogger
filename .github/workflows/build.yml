@@ -16,7 +16,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mc: ["1.21.1","1.21.2","1.21.3","1.21.4","1.21.5",
+        mc: ["1.20.1","1.20.2","1.20.4","1.20.6",
+             "1.21.1","1.21.2","1.21.3","1.21.4","1.21.5",
              "1.21.6","1.21.7","1.21.8","1.21.9","1.21.10","1.21.11"]
     steps:
       - uses: actions/checkout@v4
@@ -54,15 +55,16 @@ jobs:
           for m in mod-modern-forge mod-modern-neoforge; do
             chmod +x "$m/gradlew"; (cd "$m" && ./gradlew build --no-daemon --stacktrace)
           done
-      - name: Build legacy 1.8.9 (JDK 8)
+      - name: Build legacy Forge 1.8.9 + 1.12.2 (JDK 8)
         run: |
           export JAVA_HOME="$JAVA_HOME_8_X64"
-          chmod +x mod-legacy-forge/gradlew
-          (cd mod-legacy-forge && ./gradlew build --no-daemon --stacktrace)
+          for m in mod-legacy-forge mod-forge-1.12.2; do
+            chmod +x "$m/gradlew"; (cd "$m" && ./gradlew build --no-daemon --stacktrace)
+          done
       - name: Collect non-Fabric jars
         run: |
           mkdir -p others
-          for m in mod-modern-forge mod-modern-neoforge mod-legacy-forge; do
+          for m in mod-modern-forge mod-modern-neoforge mod-legacy-forge mod-forge-1.12.2; do
             find "$m/build/libs" -name '*.jar' ! -name '*-sources.jar' -exec cp {} others/ \;
           done
           ls -la others

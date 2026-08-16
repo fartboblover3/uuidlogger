@@ -19,25 +19,24 @@ Gradle wrapper.
 
 2. **Get the code:** click **Code → Download ZIP** on GitHub (or `git clone` it) and unzip.
 
-3. **Build your loader** — open a terminal in that folder and run:
+3. **Build your loader** — open a terminal in that folder and run `gradlew build`
+   (Windows) or `./gradlew build` (macOS/Linux).
 
-   | Loader | Folder | JDK |
-   |--------|--------|-----|
-   | Fabric | `mod-modern-fabric` | 21 |
-   | Forge | `mod-modern-forge` | 21 |
-   | NeoForge | `mod-modern-neoforge` | 21 |
-   | Legacy 1.8.9 | `mod-legacy-forge` | 8 |
+   | Loader / version | Folder | JDK |
+   |------------------|--------|-----|
+   | Fabric (1.20.1–1.21.11) | `mod-modern-fabric` | 21 |
+   | Forge 1.21.1 | `mod-modern-forge` | 21 |
+   | NeoForge 1.21.1 | `mod-modern-neoforge` | 21 |
+   | Forge 1.12.2 | `mod-forge-1.12.2` | 8 |
+   | Forge 1.8.9 | `mod-legacy-forge` | 8 |
 
-   **Windows:**
-   ```bat
-   cd mod-modern-fabric
-   gradlew build
-   ```
-   **macOS / Linux:**
+   **Fabric is multi-version** — pick the Minecraft version with `-Pmcver`:
    ```bash
    cd mod-modern-fabric
-   ./gradlew build
+   ./gradlew build -Pmcver=1.21.4     # or 1.20.1, 1.21.8, 1.21.11, ...
    ```
+   (Omit `-Pmcver` to build the newest. You build with JDK 21 even for the 1.20.x
+   jars — Gradle targets the right Java level automatically.)
 
 4. **Grab your jar:** it's in that folder under `build/libs/` (use the file that
    does **not** end in `-sources.jar`). Drop it in your `mods/` folder.
