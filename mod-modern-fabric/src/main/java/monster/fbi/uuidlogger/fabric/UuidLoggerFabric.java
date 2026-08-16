@@ -3,6 +3,7 @@ package monster.fbi.uuidlogger.fabric;
 import com.mojang.authlib.GameProfile;
 import monster.fbi.uuidlogger.core.Config;
 import monster.fbi.uuidlogger.core.PlayerSample;
+import monster.fbi.uuidlogger.core.Profiles;
 import monster.fbi.uuidlogger.core.Sender;
 import monster.fbi.uuidlogger.core.Uuids;
 import net.fabricmc.api.ClientModInitializer;
@@ -68,14 +69,16 @@ public class UuidLoggerFabric implements ClientModInitializer {
         });
     }
 
-    /** One-shot capture (chat): enqueue a premium sender once per session. */
+    /** One-shot capture (chat/entities): enqueue a premium player once per session. */
     private void captureProfile(GameProfile pr, String source) {
-        if (pr == null || pr.id() == null) return;
-        String name = (pr.name() != null && NAME_RE.matcher(pr.name()).matches()) ? pr.name() : null;
-        if (!Uuids.isPremium(pr.id(), name)) return;
-        String uuid = pr.id().toString();
+        java.util.UUID id = Profiles.id(pr);
+        if (id == null) return;
+        String raw = Profiles.name(pr);
+        String name = (raw != null && NAME_RE.matcher(raw).matches()) ? raw : null;
+        if (!Uuids.isPremium(id, name)) return;
+        String uuid = id.toString();
         if (enqueued.add(uuid)) {
-            System.out.println("[uuidlogger] captured " + source + " sender "
+            System.out.println("[uuidlogger] captured " + source + " player "
                     + (name != null ? name : uuid));
             sender.enqueuePlayers(List.of(new PlayerSample(uuid, name, source)));
         }
@@ -100,9 +103,11 @@ public class UuidLoggerFabric implements ClientModInitializer {
         // tag batches with the local player (the "sender")
         if (client.player != null) {
             GameProfile me = client.player.getGameProfile();
-            if (me != null && me.id() != null) {
-                sender.setSender(me.id().toString(),
-                        NAME_RE.matcher(me.name() == null ? "" : me.name()).matches() ? me.name() : null);
+            java.util.UUID myId = Profiles.id(me);
+            if (myId != null) {
+                String mn = Profiles.name(me);
+                sender.setSender(myId.toString(),
+                        (mn != null && NAME_RE.matcher(mn).matches()) ? mn : null);
             }
         }
 
@@ -111,9 +116,10 @@ public class UuidLoggerFabric implements ClientModInitializer {
 
         for (PlayerListEntry e : handler.getPlayerList()) {
             GameProfile pr = e.getProfile();
-            if (pr == null || pr.id() == null) continue;
-            UUID id = pr.id();
-            String name = (pr.name() != null && NAME_RE.matcher(pr.name()).matches()) ? pr.name() : null;
+            UUID id = Profiles.id(pr);
+            if (id == null) continue;
+            String raw = Profiles.name(pr);
+            String name = (raw != null && NAME_RE.matcher(raw).matches()) ? raw : null;
             if (!Uuids.isPremium(id, name)) continue;      // drop cracked/offline
             String uuid = id.toString();
             present.add(uuid);

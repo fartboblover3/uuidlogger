@@ -10,52 +10,80 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  # One Fabric jar per Minecraft version, all from the same source.
+  fabric:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mc: ["1.21.1","1.21.2","1.21.3","1.21.4","1.21.5",
+             "1.21.6","1.21.7","1.21.8","1.21.9","1.21.10","1.21.11"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Build Fabric ${{ matrix.mc }}
+        run: |
+          cd mod-modern-fabric
+          chmod +x gradlew
+          ./gradlew build -Pmcver=${{ matrix.mc }} --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fabric-${{ matrix.mc }}
+          path: |
+            mod-modern-fabric/build/libs/*.jar
+            !mod-modern-fabric/build/libs/*-sources.jar
+          if-no-files-found: error
+
+  # Forge / NeoForge (JDK 21) and legacy 1.8.9 (JDK 8).
+  other-loaders:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      # Installs both JDKs; JAVA_HOME defaults to 21 (last listed).
-      - name: Set up JDK 8 + 21
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: |
             8
             21
-
-      - name: Build modern loaders (Fabric / Forge / NeoForge, JDK 21)
+      - name: Build Forge + NeoForge (JDK 21)
         run: |
           export JAVA_HOME="$JAVA_HOME_21_X64"
-          for m in mod-modern-fabric mod-modern-forge mod-modern-neoforge; do
-            echo "::group::$m"
-            chmod +x "$m/gradlew"
-            (cd "$m" && ./gradlew build --no-daemon --stacktrace)
-            echo "::endgroup::"
+          for m in mod-modern-forge mod-modern-neoforge; do
+            chmod +x "$m/gradlew"; (cd "$m" && ./gradlew build --no-daemon --stacktrace)
           done
-
       - name: Build legacy 1.8.9 (JDK 8)
         run: |
           export JAVA_HOME="$JAVA_HOME_8_X64"
           chmod +x mod-legacy-forge/gradlew
           (cd mod-legacy-forge && ./gradlew build --no-daemon --stacktrace)
-
-      - name: Collect jars
+      - name: Collect non-Fabric jars
         run: |
-          mkdir -p dist
-          find . -path '*/build/libs/*.jar' ! -name '*-sources.jar' -exec cp {} dist/ \;
-          echo "Built jars:"; ls -la dist
-
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
+          mkdir -p others
+          for m in mod-modern-forge mod-modern-neoforge mod-legacy-forge; do
+            find "$m/build/libs" -name '*.jar' ! -name '*-sources.jar' -exec cp {} others/ \;
+          done
+          ls -la others
+      - uses: actions/upload-artifact@v4
         with:
-          name: uuidlogger-jars
-          path: dist/*.jar
+          name: other-loaders
+          path: others/*.jar
           if-no-files-found: error
 
-      - name: Publish release (on tag)
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+  # Aggregate everything and publish a release (tags only).
+  release:
+    needs: [fabric, other-loaders]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - run: ls -la dist
+      - uses: softprops/action-gh-release@v2
         with:
           files: dist/*.jar
           generate_release_notes: true
