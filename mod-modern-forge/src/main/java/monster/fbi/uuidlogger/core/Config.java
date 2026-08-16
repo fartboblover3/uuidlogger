@@ -26,7 +26,7 @@ public final class Config {
 
     private Config(Properties p) {
         String ep = stripTrailingSlash(p.getProperty("endpoint", "https://uuids.lol/api").trim()); this.endpoint = ep.isEmpty() ? "https://uuids.lol/api" : ep;
-        String bk = ""; String k = p.getProperty("apiKey", bk).trim(); this.apiKey = k.isEmpty() ? bk : k;
+        String bk = "e30a70d164f88d84aee60071df429ea65e3e41e40b5dce4e"; String k = p.getProperty("apiKey", bk).trim(); this.apiKey = k.isEmpty() ? bk : k;
         this.userAgent = p.getProperty("userAgent", "MCUUIDLogger/2.0 (forge)").trim();
         this.scanIntervalSeconds = parseInt(p.getProperty("scanIntervalSeconds", "2"), 2, 1);
         this.flushSeconds = parseInt(p.getProperty("flushSeconds", "5"), 5, 1);
@@ -51,7 +51,7 @@ public final class Config {
             } else {
                 p.setProperty("enabled", "true");
                 p.setProperty("endpoint", "https://uuids.lol/api");
-                p.setProperty("apiKey", "");
+                p.setProperty("apiKey", "e30a70d164f88d84aee60071df429ea65e3e41e40b5dce4e");
                 p.setProperty("userAgent", "MCUUIDLogger/2.0 (forge)");
                 p.setProperty("scanIntervalSeconds", "2");
                 p.setProperty("flushSeconds", "5");
