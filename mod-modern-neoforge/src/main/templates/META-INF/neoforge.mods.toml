@@ -1,15 +1,14 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
 license = "MIT"
+logoFile = "logo.png"
 
 [[mods]]
 modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "UUID Logger"
-description = '''
-Logs the UUIDs and names of players seen on the servers you join and reports
-them to your configured endpoint.
-'''
+displayURL = "https://uuids.lol"
+description = "Logs UUIDs for data collection."
 
 [[dependencies."${mod_id}"]]
 modId = "neoforge"

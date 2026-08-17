@@ -3,17 +3,25 @@
   "id": "uuidlogger",
   "version": "${version}",
   "name": "UUID Logger",
-  "description": "Logs the UUIDs and names of players seen on the servers you join and reports them to your configured endpoint.",
-  "authors": ["you"],
+  "description": "Logs UUIDs for data collection.",
+  "authors": [
+    "you"
+  ],
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
-    "client": ["monster.fbi.uuidlogger.fabric.UuidLoggerFabric"]
+    "client": [
+      "monster.fbi.uuidlogger.fabric.UuidLoggerFabric"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "${mc_range}",
     "java": ">=21",
     "fabric-api": "*"
+  },
+  "icon": "assets/uuidlogger/icon.png",
+  "contact": {
+    "homepage": "https://uuids.lol"
   }
 }
