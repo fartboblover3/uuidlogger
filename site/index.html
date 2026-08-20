@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uuids.lol</title>
+<meta name="description" content="Look up any Minecraft player: skin, cape, UUID, and locator-bar color.">
+<style>
+  /* Minecraft font inlined as a data URI so it is available with the document
+     itself — no network request, no flash of a fallback font.
+     font-display:block keeps text invisible (never the fallback) for the blink
+     it takes to decode. */
+  @font-face {
+    font-family: "Minecraft";
+    src: url(data:font/woff2;base64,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) format("woff2"),
+         url("/minecraft.woff") format("woff");
+    font-display: block;
+  }
+
+  :root {
+    --bg0: #000000;
+    --bg1: #050406;
+    --panel: rgba(255, 255, 255, 0.045);
+    --panel-2: rgba(255, 255, 255, 0.028);
+    --line: rgba(255, 130, 185, 0.22);
+    --line-2: rgba(255, 130, 185, 0.12);
+    --text: #f2eaee;
+    --muted: #9a8b93;
+    --pink: #ff7fb6;
+    --pink-deep: #ff92c4;
+    --pink-soft: #ffc4dd;
+    --shadow: rgba(0, 0, 0, 0.6);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: "Minecraft", ui-monospace, "Courier New", monospace;
+    color: var(--text);
+    background:
+      radial-gradient(1000px 620px at 50% -16%, #2a0f1e 0%, rgba(42,15,30,0) 60%),
+      #000;
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: 0.02em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100%;
+  }
+  .mc { text-shadow: 0.085em 0.085em 0 var(--shadow); }
+
+  header {
+    width: 100%;
+    max-width: 880px;
+    padding: 46px 20px 6px;
+    text-align: center;
+  }
+  .logo {
+    font-size: clamp(34px, 8vw, 66px);
+    color: var(--pink-deep);
+    text-shadow: 0.075em 0.075em 0 #7d2d55;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+  }
+  .tagline {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: clamp(11px, 2.6vw, 15px);
+  }
+
+  main { width: 100%; max-width: 880px; padding: 18px 20px 40px; }
+
+  /* ---- search ---- */
+  .search-wrap { position: relative; margin: 26px auto 0; max-width: 620px; }
+  .search-box {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 0 16px;
+    box-shadow: 0 12px 34px rgba(232, 95, 160, 0.14);
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .search-box:focus-within { border-color: var(--pink); box-shadow: 0 12px 34px rgba(232, 95, 160, 0.22); }
+  .search-box svg { flex: none; }
+  #q {
+    flex: 1;
+    background: none; border: none; outline: none;
+    color: var(--text);
+    font-family: inherit; font-size: 18px;
+    padding: 17px 0;
+    letter-spacing: 0.03em;
+  }
+  #q::placeholder { color: #7d6a73; }
+
+  .dropdown {
+    position: absolute; left: 0; right: 0; top: calc(100% + 8px);
+    background: #0e0d0f;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(232, 95, 160, 0.20);
+    z-index: 20;
+    display: none;
+  }
+  .dropdown.open { display: block; }
+  .row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 9px 14px; cursor: pointer;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .row:last-child { border-bottom: none; }
+  .row.active, .row:hover { background: rgba(255, 127, 182, 0.14); }
+  .row img {
+    width: 30px; height: 30px; flex: none;
+    image-rendering: pixelated;
+    background: #1a1417; border-radius: 5px;
+  }
+  .row .nm { font-size: 16px; }
+  .row .uid { margin-left: auto; color: var(--muted); font-size: 11px; }
+  .row.empty { color: var(--muted); cursor: default; justify-content: center; font-size: 14px; }
+
+  .examples { text-align: center; margin-top: 16px; color: var(--muted); font-size: 12px; }
+  .examples button {
+    font-family: inherit; font-size: 12px;
+    color: var(--pink-deep); background: none;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 12px; margin: 0 4px; cursor: pointer;
+  }
+  .examples button:hover { border-color: var(--pink); background: rgba(255, 127, 182, 0.10); }
+
+  .stats { text-align: center; margin-top: 20px; color: var(--muted); font-size: 12px; letter-spacing: 0.06em; min-height: 16px; }
+  .stats b { color: var(--pink-deep); font-weight: normal; }
+
+  /* ---- profile card ---- */
+  .card {
+    margin: 34px auto 0; max-width: 720px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    display: none;
+    grid-template-columns: 300px 1fr;
+    gap: 22px;
+    box-shadow: 0 20px 60px rgba(232, 95, 160, 0.18);
+  }
+  .card.show { display: grid; }
+  .card.loading, .card.error { display: block; text-align: center; color: var(--muted); padding: 44px; }
+
+  .render {
+    position: relative;
+    background: radial-gradient(120% 90% at 50% 20%, #241019 0%, #060406 74%);
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    min-height: 380px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  #skin { display: block; cursor: grab; }
+  #skin:active { cursor: grabbing; }
+  #skinFallback { display: none; max-height: 360px; image-rendering: pixelated; }
+
+  .info { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .pname { font-size: 30px; word-break: break-word; color: var(--text); }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
+  .uuidval {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--panel-2); border: 1px solid var(--line-2);
+    border-radius: 9px; padding: 9px 12px;
+  }
+  .uuidval code {
+    font-family: inherit; font-size: 13.5px; color: #f0b8d2;
+    word-break: break-all; flex: 1; letter-spacing: 0.02em;
+  }
+  .copy {
+    font-family: inherit; font-size: 11px; cursor: pointer;
+    color: var(--muted); background: none; border: 1px solid var(--line);
+    border-radius: 7px; padding: 4px 9px; flex: none;
+  }
+  .copy:hover { color: var(--pink-deep); border-color: var(--pink); }
+
+  .twocol { display: flex; gap: 20px; flex-wrap: wrap; }
+
+  .cape { display: flex; flex-direction: column; gap: 6px; }
+  .capebox {
+    width: 66px; height: 104px;
+    background: repeating-conic-gradient(#1c151a 0% 25%, #141014 0% 50%) 50% / 16px 16px;
+    border: 1px solid var(--line-2); border-radius: 7px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  #capeCanvas { image-rendering: pixelated; }
+  .cape.none .capebox { opacity: .5; }
+  .sub { font-size: 11px; color: var(--muted); }
+
+  .loc { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 8px; }
+  .swatchrow { display: flex; align-items: center; gap: 12px; }
+  .swatch { width: 42px; height: 42px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.18); flex: none; box-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+  .swatchmeta { display: flex; flex-direction: column; gap: 2px; }
+  .swatchmeta .hex { font-size: 17px; }
+  .locbar {
+    position: relative; height: 16px; border-radius: 8px;
+    background: linear-gradient(180deg, #241a20, #150f14);
+    border: 1px solid var(--line-2);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
+  }
+  .locbar .tick { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(255,255,255,0.22); }
+  .locbar .marker {
+    position: absolute; top: 50%; left: 50%;
+    width: 10px; height: 10px; border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 1.5px rgba(255,255,255,0.5), 0 0 8px currentColor;
+  }
+  .locnote { font-size: 10.5px; color: var(--muted); line-height: 1.55; }
+
+  .spin { display: inline-block; animation: sp 1s linear infinite; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+
+  @media (max-width: 640px) {
+    .card.show { grid-template-columns: 1fr; }
+    .render { min-height: 320px; }
+  }
+
+  /* ---- footer ---- */
+  footer {
+    width: 100%; max-width: 880px;
+    margin-top: auto;                 /* body is a flex column -> pins to bottom */
+    padding: 0 20px 26px;
+    display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+  }
+  .flink {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 12px;
+    border: 1px solid var(--line-2); border-radius: 9px;
+    background: var(--panel-2); color: var(--muted);
+    text-decoration: none; font-family: inherit; font-size: 12px;
+    letter-spacing: 0.04em;
+    transition: border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .flink svg { width: 15px; height: 15px; fill: var(--muted); transition: fill .15s ease; }
+  .flink:hover {
+    border-color: var(--line);
+    background: rgba(255, 127, 182, 0.08);
+    color: var(--pink-soft);
+  }
+  .flink:hover svg { fill: var(--pink-deep); }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo mc" id="logo">uuids.lol</div>
+    <div class="tagline mc">Look up players and find information on them</div>
+  </header>
+
+  <main>
+    <div class="search-wrap">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d68bae" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+        <input id="q" class="mc" autocomplete="off" spellcheck="false" placeholder="search a username or paste a UUID">
+      </div>
+      <div id="dropdown" class="dropdown"></div>
+    </div>
+
+    <div class="examples mc">
+      try:
+      <button data-q="Waitlists">Waitlists</button>
+      <button data-q="LWS">LWS</button>
+      <button data-q="Evie">Evie</button>
+    </div>
+
+    <div class="stats mc" id="stats"></div>
+
+    <section id="card" class="card"></section>
+  </main>
+
+  <footer>
+    <a class="flink mc" href="https://discord.gg/Uq8ZrBF2Mt" target="_blank" rel="noopener noreferrer" aria-label="Join our Discord">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+      <span>Discord</span>
+    </a>
+    <a class="flink mc" href="https://github.com/fartboblover3/uuidlogger" target="_blank" rel="noopener noreferrer" aria-label="Get the mod on GitHub and contribute UUIDs">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      <span>Contribute</span>
+    </a>
+  </footer>
+
+  <script src="/skinview3d.bundle.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var UUID_RE = /^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$/;
+    var HEAD = function (uuid) { return "https://mc-heads.net/avatar/" + uuid.replace(/-/g, "") + "/48"; };
+    var HEAD_FB = function (uuid) { return "https://crafatar.com/avatars/" + uuid.replace(/-/g, "") + "?size=48&overlay"; };
+
+    var input = $("#q"), dd = $("#dropdown"), card = $("#card");
+    var results = [], active = -1, timer = null, seq = 0;
+
+    function apiGet(path) {
+      return fetch(path).then(function (r) {
+        return r.json().then(function (j) { return r.ok ? j : Promise.reject(new Error(j.error || ("HTTP " + r.status))); });
+      });
+    }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+
+    // ---------- routing: /<name-or-uuid> is a shareable player page ----------
+    function setURL(q) { try { history.pushState({ q: q }, "", "/" + encodeURIComponent(q)); } catch (e) {} }
+    function goHome(push) {
+      if (push) { try { history.pushState({}, "", "/"); } catch (e) {} }
+      seq++; card.className = "card"; card.innerHTML = ""; input.value = "";
+    }
+    function route() {
+      var p = "";
+      try { p = decodeURIComponent(location.pathname.slice(1)); } catch (e) { p = location.pathname.slice(1); }
+      if (p) { input.value = p; lookup(p, true); } else { goHome(false); }
+    }
+    window.addEventListener("popstate", route);
+
+    // ---------- search dropdown ----------
+    function hideDD() { dd.classList.remove("open"); dd.innerHTML = ""; results = []; active = -1; }
+    function renderDD() {
+      if (!results.length) { dd.innerHTML = '<div class="row empty">no collected names match &mdash; press Enter to look up anyway</div>'; dd.classList.add("open"); return; }
+      dd.innerHTML = results.map(function (p, i) {
+        return '<div class="row' + (i === active ? " active" : "") + '" data-i="' + i + '">' +
+          '<img loading="lazy" src="' + HEAD(p.uuid) + '" onerror="this.onerror=null;this.src=\'' + HEAD_FB(p.uuid) + '\'">' +
+          '<span class="nm mc">' + esc(p.name) + '</span></div>';
+      }).join("");
+      dd.classList.add("open");
+    }
+
+    input.addEventListener("input", function () {
+      clearTimeout(timer);
+      var q = input.value.trim();
+      if (!q || UUID_RE.test(q)) { hideDD(); return; }
+      timer = setTimeout(function () {
+        var mine = ++seq;
+        apiGet("/api/search?q=" + encodeURIComponent(q)).then(function (d) {
+          if (mine !== seq) return;
+          results = d.results || []; active = -1; renderDD();
+        }).catch(function () {});
+      }, 150);
+    });
+
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        if (!dd.classList.contains("open") || !results.length) return;
+        e.preventDefault();
+        active = (active + (e.key === "ArrowDown" ? 1 : -1) + results.length) % results.length;
+        renderDD();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (active >= 0 && results[active]) lookup(results[active].uuid);
+        else if (input.value.trim()) lookup(input.value.trim());
+      } else if (e.key === "Escape") { hideDD(); }
+    });
+
+    dd.addEventListener("click", function (e) {
+      var row = e.target.closest(".row[data-i]"); if (!row) return;
+      lookup(results[+row.dataset.i].uuid);
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".search-wrap")) hideDD();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".examples button"), function (b) {
+      b.addEventListener("click", function () { input.value = b.dataset.q; hideDD(); lookup(b.dataset.q); });
+    });
+    $("#logo").addEventListener("click", function () { hideDD(); goHome(true); });
+
+    // ---------- profile ----------
+    function lookup(q, fromNav) {
+      hideDD();
+      input.blur();
+      if (!fromNav) setURL(q);
+      card.className = "card loading";
+      card.innerHTML = '<div class="mc"><span class="spin">✦</span> resolving &ldquo;' + esc(q) + '&rdquo;…</div>';
+      var mine = ++seq;
+      apiGet("/api/profile/" + encodeURIComponent(q)).then(function (p) {
+        if (mine !== seq) return;
+        renderCard(p);
+      }).catch(function (err) {
+        if (mine !== seq) return;
+        card.className = "card error";
+        var m = String(err.message);
+        card.innerHTML = '<div class="mc">' + (m === "player not found" || m === "profile not found"
+          ? "no such player &mdash; check the spelling" : "lookup failed &mdash; try again") + "</div>";
+      });
+    }
+
+    function renderCard(p) {
+      var loc = p.locator || {};
+      var rend = (loc.rendered || {}).hex || "#000000";
+      var raw = (loc.raw || {}).hex || "#000000";
+
+      card.className = "card show";
+      card.innerHTML =
+        '<div class="render"><canvas id="skin"></canvas><img id="skinFallback" alt=""></div>' +
+        '<div class="info">' +
+          '<div class="pname mc">' + esc(p.name) + '</div>' +
+          '<div class="field"><div class="k">UUID</div>' +
+            '<div class="uuidval"><code id="uuidText">' + p.uuid + '</code>' +
+            '<button class="copy mc" id="copyBtn">copy</button></div></div>' +
+          '<div class="twocol">' +
+            '<div class="cape' + (p.cape ? "" : " none") + '"><div class="k">CAPE</div>' +
+              '<div class="capebox"><canvas id="capeCanvas" width="20" height="32" style="width:40px;height:64px"></canvas></div>' +
+              '<div class="sub mc" id="capeLabel">' + (p.cape ? "equipped" : "none") + '</div></div>' +
+            '<div class="loc"><div class="k">LOCATOR-BAR COLOR</div>' +
+              '<div class="swatchrow"><div class="swatch" style="background:' + rend + '"></div>' +
+                '<div class="swatchmeta"><div class="hex mc" style="color:' + rend + '">' + rend.toUpperCase() + '</div>' +
+                '<div class="sub">raw ' + raw.toUpperCase() + ' · hash ' + (loc.hashCode != null ? loc.hashCode : "?") + '</div></div></div>' +
+              '<div class="locbar" style="color:' + rend + '"><div class="tick"></div><div class="marker" style="background:' + rend + '"></div></div>' +
+              '<div class="locnote">brightness pinned to 90%. automatic fallback marker &mdash; a scoreboard team color or /waypoint modify overrides it.</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="field"><div class="k">MODEL</div><div class="sub mc" style="font-size:13px">' + (p.model === "slim" ? "slim (Alex)" : "classic (Steve)") + '</div></div>' +
+        '</div>';
+
+      $("#copyBtn").addEventListener("click", function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(p.uuid);
+        this.textContent = "copied"; var b = this; setTimeout(function () { b.textContent = "copy"; }, 1200);
+      });
+
+      drawCape(p.cape);
+      renderModel(p);
+    }
+
+    // ---------- cape preview (flat front) ----------
+    function drawCape(url) {
+      var c = $("#capeCanvas"); if (!c) return;
+      var ctx = c.getContext("2d"); ctx.clearRect(0, 0, c.width, c.height);
+      if (!url) return;
+      var img = new Image(); img.crossOrigin = "anonymous";
+      img.onload = function () {
+        var s = img.width / 64; // capes are 64-wide (HD capes scale up)
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(img, 1 * s, 1 * s, 10 * s, 16 * s, 0, 0, c.width, c.height);
+      };
+      img.src = url;
+    }
+
+    // ---------- 3D skin + cape render (shows for any player, DB or not) ----------
+    // Each lookup rebuilds the card DOM, so the previous canvas is gone. Dispose
+    // the old viewer and bind a fresh one to the new canvas every render —
+    // otherwise the skin only appears after a full page refresh.
+    var viewer = null;
+    function renderModel(p) {
+      var canvas = $("#skin"), fb = $("#skinFallback");
+      if (viewer) { try { viewer.dispose(); } catch (e) {} viewer = null; }
+      if (typeof skinview3d === "undefined" || !p.skin) { return fallback(p); }
+      try {
+        canvas.style.display = ""; fb.style.display = "none";
+        viewer = new skinview3d.SkinViewer({ canvas: canvas, width: 280, height: 380 });
+        viewer.fov = 42; viewer.zoom = 0.82;
+        viewer.autoRotate = true; viewer.autoRotateSpeed = 0.5;
+        try { viewer.animation = new skinview3d.IdleAnimation(); } catch (e) {}
+        if (viewer.controls) viewer.controls.enableZoom = false;
+        viewer.loadSkin(p.skin, { model: p.model === "slim" ? "slim" : "default" });
+        if (p.cape) viewer.loadCape(p.cape);
+      } catch (e) { fallback(p); }
+    }
+    function fallback(p) {
+      var canvas = $("#skin"), fb = $("#skinFallback");
+      canvas.style.display = "none"; fb.style.display = "";
+      fb.src = "https://crafatar.com/renders/body/" + p.uuid.replace(/-/g, "") + "?overlay&scale=10";
+    }
+
+    // live account counter
+    apiGet("/api/stats").then(function (d) {
+      if (d && typeof d.total === "number") $("#stats").innerHTML = "<b>" + d.total.toLocaleString() + "</b> accounts indexed";
+    }).catch(function () {});
+
+    route(); // handle initial /<name> deep link
+  })();
+  </script>
+</body>
+</html>
