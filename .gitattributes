@@ -1,0 +1,8 @@
+# The site is served byte-for-byte off disk by Caddy, so keep it LF in the
+# working tree on every platform — otherwise a Windows checkout rewrites the
+# files to CRLF and the repo copy stops matching production.
+site/*.html text eol=lf
+site/*.js   text eol=lf
+site/*.md   text eol=lf
+site/*.woff  binary
+site/*.woff2 binary
